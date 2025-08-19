@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PMP Exercises Index</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f9f9f9;
+      color: #333;
+    }
+    h1 {
+      color: #0056a3;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin: 8px 0;
+    }
+    a {
+      text-decoration: none;
+      color: #0056a3;
+      font-weight: bold;
+    }
+    a:hover {
+      color: #ff6600;
+    }
+  </style>
+</head>
+<body>
+  <h1>📘 PMP Exercises</h1>
+  <p>Bài tập PMP:</p>
+  <ul id="file-list"></ul>
+
+  <script>
+    const repoOwner = "thedangnguyen2204";
+    const repoName = "PMP";
+    const pagesBaseUrl = `https://${repoOwner}.github.io/${repoName}/`;
+
+    const apiUrl = `https://api.github.com/repos/${repoOwner}/${repoName}/contents/`;
+
+    async function loadFiles() {
+      try {
+        const response = await fetch(apiUrl);
+        const data = await response.json();
+
+        const ul = document.getElementById("file-list");
+
+        data
+          .filter(item => item.name.endsWith(".html"))
+          .forEach(item => {
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+
+            // 👉 Link trực tiếp tới GitHub Pages (chứ không phải link repo)
+            a.href = pagesBaseUrl + item.name;
+            a.textContent = item.name;
+            a.target = "_blank"; // mở tab mới
+
+            li.appendChild(a);
+            ul.appendChild(li);
+          });
+      } catch (error) {
+        console.error("Lỗi khi load danh sách file:", error);
+      }
+    }
+
+    loadFiles();
+  </script>
+</body>
+</html>
