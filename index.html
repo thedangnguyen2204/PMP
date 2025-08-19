@@ -50,7 +50,7 @@
         const ul = document.getElementById("file-list");
 
         data
-          .filter(item => item.name.endsWith(".html"))
+          .filter(item => item.name.endsWith(".html") && item.name !== "index.html")
           .forEach(item => {
             const li = document.createElement("li");
             const a = document.createElement("a");
